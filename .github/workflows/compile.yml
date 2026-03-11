@@ -1,0 +1,31 @@
+name: Compile Gamemode
+
+on:
+  push:
+    branches: [ master ]
+  workflow_dispatch:
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Download pawncc
+        run: |
+          wget -q https://github.com/pawn-lang/compiler/releases/download/v3.10.11/pawnc-3.10.11-linux.tar.gz
+          tar -xzf pawnc-3.10.11-linux.tar.gz
+          chmod +x pawnc-3.10.11-linux/bin/pawncc
+
+      - name: Compile GM.pwn
+        run: |
+          ./pawnc-3.10.11-linux/bin/pawncc GM.pwn -i./Freeworck -i./pawnc-3.10.11-linux/include -o GM.amx 2>&1
+
+      - name: Upload GM.amx
+        uses: actions/upload-artifact@v4
+        with:
+          name: GM.amx
+          path: GM.amx
+          retention-days: 7
