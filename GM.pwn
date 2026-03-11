@@ -4861,6 +4861,83 @@ stock Float:GetPlayerDistanceFromPlayer(playerid, targetid)
     );
 }
 
+CMD:chatai(playerid, params[])
+{
+    new text[256], prompt[256];
+    new pos = strfind(params, "&");
+    if(pos == -1)
+    {
+        Usage(playerid, "/chatai (text) & (prompt)");
+        return 1;
+    }
+    strmid(text, params, 0, pos, sizeof(text));
+    strmid(prompt, params, pos + 1, strlen(params), sizeof(prompt));
+    EncodeURL(text);
+    EncodeURL(prompt);
+    Info(playerid, "(VelastraAI) sedang mencoba menjawab pertanyaanmu...");
+    new url[512];
+    format(url, sizeof(url), "api.deline.web.id/ai/openai?text=%s&prompt=%s", text, prompt);
+    HTTP(playerid, HTTP_GET, url, "", "aijawab");
+    return 1;
+}
+forward aijawab(index, response_code, data[]);
+public aijawab(index, response_code, data[])
+{
+    if(response_code != 200)
+    {
+        Error(index, "VelastraAI tidak menjawab.");
+        return 1;
+    }
+    new result[2048];
+    if(!ExtractResult(data, result))
+    {
+        SendClientMessage(index, -1, "VelastraAI gagal membaca jawaban.");
+        return 1;
+    }
+    SendClientMessage(index, COLOR_YELLOW, "VelastraAI:");
+    SendLongMessage(index, result);
+    return 1;
+}
+stock ExtractResult(source[], dest[])
+{
+    new start = strfind(source, "\"result\": \"");
+    if(start == -1) return 0;
+    start += strlen("\"result\": \"");
+    new len = strlen(source);
+    new end;
+    for(new i = start; i < len; i++)
+    {
+        if(source[i] == '"')
+        {
+            end = i;
+            break;
+        }
+    }
+    if(end == 0) return 0;
+    strmid(dest, source, start, end, 2048);
+    return 1;
+}
+stock SendLongMessage(playerid, text[])
+{
+    new len = strlen(text);
+    new str[145];
+    for(new i = 0; i < len; i += 144)
+    {
+        strmid(str, text, i, i+144, sizeof(str));
+        SendClientMessage(playerid, -1, str);
+    }
+}
+stock EncodeURL(str[])
+{
+    for(new i = 0; i < strlen(str); i++)
+    {
+        if(str[i] == ' ')
+        {
+            str[i] = '+';
+        }
+    }
+}
+
 stock SendDiscordMessage(channel, message[])
 {
 	new DCC_Channel:ChannelId;
