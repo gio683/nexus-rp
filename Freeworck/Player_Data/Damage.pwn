@@ -1,0 +1,5 @@
+#include "Freeworck\Player_Data\damage\core.pwn"
+#include "Freeworck\Player_Data\damage\function.pwn"
+#include "Freeworck\Player_Data\damage\dialog.pwn"
+#include "Freeworck\Player_Data\damage\task.pwn"
+#include "Freeworck\Player_Data\damage\cmd.pwn"

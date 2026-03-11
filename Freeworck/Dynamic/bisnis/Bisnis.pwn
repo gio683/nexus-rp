@@ -1,0 +1,5 @@
+#include "Freeworck\Dynamic\bisnis\core.pwn"
+#include "Freeworck\Dynamic\bisnis\function.pwn"
+#include "Freeworck\Dynamic\bisnis\dialog.pwn"
+#include "Freeworck\Dynamic\bisnis\task.pwn"
+#include "Freeworck\Dynamic\bisnis\cmd.pwn"
