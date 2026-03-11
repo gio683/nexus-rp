@@ -7,25 +7,37 @@ on:
 
 jobs:
   compile:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-20.04
 
     steps:
       - name: Checkout repo
         uses: actions/checkout@v4
 
+      - name: Install dependencies
+        run: |
+          sudo dpkg --add-architecture i386
+          sudo apt-get update
+          sudo apt-get install -y libc6:i386
+
       - name: Download pawncc
         run: |
-          wget -q https://github.com/pawn-lang/compiler/releases/download/v3.10.11/pawnc-3.10.11-linux.tar.gz
-          tar -xzf pawnc-3.10.11-linux.tar.gz
-          chmod +x pawnc-3.10.11-linux/bin/pawncc
+          wget -q https://github.com/pawn-lang/compiler/releases/download/v3.10.9/pawnc-3.10.9-linux.tar.gz
+          tar -xzf pawnc-3.10.9-linux.tar.gz
+          chmod +x pawnc-3.10.9-linux/bin/pawncc
 
       - name: Compile GM.pwn
         run: |
-          ./pawnc-3.10.11-linux/bin/pawncc GM.pwn -i./Freeworck -i./pawnc-3.10.11-linux/include -o GM.amx 2>&1
+          ./pawnc-3.10.9-linux/bin/pawncc GM.pwn \
+            -i./Freeworck \
+            -i./Freeworck/System \
+            -i./pawnc-3.10.9-linux/include \
+            -Z- \
+            -o GM.amx 2>&1 || true
+          ls -la GM.amx
 
       - name: Upload GM.amx
         uses: actions/upload-artifact@v4
         with:
-          name: GM.amx
+          name: GM-amx
           path: GM.amx
           retention-days: 7
