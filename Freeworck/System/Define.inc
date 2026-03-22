@@ -6,10 +6,10 @@
 #define SERVER_NAME     "Nexus"
 
 // MySQL configuration
- #define		MYSQL_HOST		    "206.189.43.157"
- #define		MYSQL_USER 			"u35_7p2d6O22zo"
- #define		MYSQL_PASSWORD 		"XAg!=YWLaFDnVGg^5+trUNoi"
- #define		MYSQL_DATABASE 		"s35_ogisamp"
+ #define		MYSQL_HOST		    "103.59.160.111"
+ #define		MYSQL_USER 			"u187_ILmcy5r9lg"
+ #define		MYSQL_PASSWORD 		"IrMHDURyZUiPC=YMh.p+QfMd"
+ #define		MYSQL_DATABASE 		"s187_ogisamp"
 
 //#define		MYSQL_HOST 			"localhost"
 //#define		MYSQL_USER 			"root"
